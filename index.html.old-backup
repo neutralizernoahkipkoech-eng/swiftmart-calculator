@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftMart Smart Calculators - Lipa Pole Pole, Delivery & M-Pesa in Kenya</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div style="background:#111;color:white;text-align:center;padding:10px;"><label style="font-weight:800;">🌍 YOUR CURRENCY: </label><select id="globalCurrency" onchange="updateAllCurrency()" style="padding:8px 12px;border-radius:999px;border:2px solid #facc15;background:white;color:#111;font-weight:800;font-size:15px;"><option value="KES">🇰🇪 Kenya - KSh</option><option value="USD">🇺🇸 USA - $ USD</option><option value="GBP">🇬🇧 UK - £ GBP</option><option value="EUR">🇪🇺 Europe - € EUR</option><option value="AED">🇦🇪 Dubai - AED</option><option value="CAD">🇨🇦 Canada - C$</option><option value="AUD">🇦🇺 Australia - A$</option><option value="UGX">🇺🇬 Uganda - UGX</option><option value="TZS">🇹🇿 Tanzania - TSh</option><option value="RWF">🇷🇼 Rwanda - RWF</option><option value="ETB">🇪🇹 Ethiopia - ETB</option><option value="ZAR">🇿🇦 South Africa - R</option></select><p style="margin:5px 0 0;font-size:12px;opacity:0.8;">All calculators will show your money automatically</p></div><header>
+  <div class="logo">🛒 SwiftMart <span>Kenya</span></div>
+  <p>Smart Calculators - Save Money Before You Buy</p>
+  <a href="https://swiftmartkenya.co.ke" class="shop-btn">← Back to Shop</a>
+</header>
+<main>
+<section class="card">
+  <h2>1. Lipa Pole Pole Calculator</h2>
+  <p class="sub">Pay in small instalments for TV, Phone, Fridge</p>
+  <label>Price of Item (KSh) <input type="number" id="lpPrice" value="25000"></label>
+  <label>Deposit (KSh) <input type="number" id="lpDeposit" value="5000"></label>
+  <label>Months <input type="number" id="lpMonths" value="6"></label>
+  <button onclick="calcLipa()">Calculate</button>
+  <div class="result" id="lpResult">Enter details and tap Calculate</div>
+</section>
+<section class="card">
+  <h2>2. Delivery Cost Calculator</h2>
+  <label>Your Town
+    <select id="delTown"><optgroup label="📍 Bomet - HOME"><option value="0">Bomet Town - FREE (Over KSh 2000)</option><option value="100">Sotik - KSh 100</option><option value="100">Mulot - KSh 100</option><option value="150">Litein - KSh 150</option><option value="150">Longisa - KSh 150</option></optgroup><optgroup label="🇰🇪 Rift Valley"><option value="250">Kericho - KSh 250</option><option value="300">Nakuru - KSh 300</option><option value="350">Eldoret - KSh 350</option><option value="300">Narok - KSh 300</option><option value="400">Kitale - KSh 400</option></optgroup><optgroup label="🇰🇪 Nyanza / Western"><option value="300">Kisii - KSh 300</option><option value="350">Kisumu - KSh 350</option><option value="400">Migori - KSh 400</option><option value="450">Kakamega - KSh 450</option><option value="500">Busia - KSh 500</option></optgroup><optgroup label="🇰🇪 Nairobi & Central"><option value="400">Nairobi CBD - KSh 400</option><option value="500">Thika - KSh 500</option><option value="500">Kiambu - KSh 500</option><option value="550">Nyeri - KSh 550</option><option value="600">Nanyuki - KSh 600</option></optgroup><optgroup label="🇰🇪 Coast & Eastern"><option value="600">Mombasa - KSh 600</option><option value="650">Malindi - KSh 650</option><option value="500">Machakos - KSh 500</option><option value="600">Meru - KSh 600</option><option value="700">Garissa - KSh 700</option></optgroup><optgroup label="🌍 East Africa"><option value="1500">Uganda - Kampala - KSh 1,500</option><option value="1800">Tanzania - Dar es Salaam - KSh 1,800</option><option value="1800">Tanzania - Arusha - KSh 1,800</option><option value="2000">Rwanda - Kigali - KSh 2,000</option><option value="2200">Burundi - Bujumbura - KSh 2,200</option><option value="2500">South Sudan - Juba - KSh 2,500</option><option value="2500">Ethiopia - Addis Ababa - KSh 2,500</option></optgroup><optgroup label="🌐 International"><option value="3500">USA - KSh 3,500</option><option value="3500">UK - London - KSh 3,500</option><option value="3500">UAE - Dubai - KSh 3,500</option><option value="4000">Canada - KSh 4,000</option><option value="4000">Australia - KSh 4,000</option><option value="4000">Germany / Europe - KSh 4,000</option><option value="5000">Other Countries - KSh 5,000</option></optgroup></select>
+  </label>
+  <label>Order Amount (KSh) <input type="number" id="delAmount" value="2500"></label>
+  <button onclick="calcDelivery()">Check Delivery</button>
+  <div class="result" id="delResult"></div>
+</section>
+<section class="card">
+  <h2>3. Loan Repayment Calculator</h2>
+  <label>Loan Amount (KSh) <input type="number" id="loanAmt" value="10000"></label>
+  <label>Interest % per month <input type="number" id="loanInt" value="5"></label>
+  <label>Months <input type="number" id="loanMonths" value="3"></label>
+  <button onclick="calcLoan()">Calculate Loan</button>
+  <div class="result" id="loanResult"></div>
+</section>
+<section class="card">
+  <h2>4. Best Deal Calculator</h2>
+  <label>Pack A - Price (KSh) <input type="number" id="aPrice" value="200"></label>
+  <label>Pack A - Weight (kg) <input type="number" id="aKg" value="1"></label>
+  <label>Pack B - Price (KSh) <input type="number" id="bPrice" value="380"></label>
+  <label>Pack B - Weight (kg) <input type="number" id="bKg" value="2"></label>
+  <button onclick="calcDeal()">Which Is Cheaper?</button>
+  <div class="result" id="dealResult"></div>
+</section>
+<section class="card">
+  <h2>5. M-Pesa Charges Calculator</h2>
+  <label>Amount to Send (KSh) <input type="number" id="mpesaAmt" value="1000"></label>
+  <button onclick="calcMpesa()">Check Charges</button>
+  <div class="result" id="mpesaResult"></div>
+</section>
+<section class="card">
+  <h2>6. Monthly Budget Calculator</h2>
+  <label>Monthly Salary (KSh) <input type="number" id="sal" value="30000"></label>
+  <button onclick="calcBudget()">Plan My Budget</button>
+  <div class="result" id="budgetResult"></div>
+</section>
+</main>
+<footer>
+  <p>© 2026 SwiftMart Kenya - Bomet | Call / WhatsApp: 0712 345 678</p>
+  <p>calculators.swiftmartkenya.co.ke</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
